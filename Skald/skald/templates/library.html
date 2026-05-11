@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Campaign</title>
+	</head>
+
+	<link rel="stylesheet" href="/static/css/skald_style.css">
+	<body>
+		<div class = "library-box">
+		
+			<div>	
+				<p>Username: {{ username | tojson | safe }}</p>
+			</div>
+			<br>
+			<div>Campaigns you have created:</div>
+			<br>
+			<div id="campaigns-container"></div>
+
+			<br>
+			<br>
+			<br>
+
+			<div>Campaigns you have been invited to:</div>
+			<br>
+			<select name="campaigns-invited-to" id="campaigns-invited-to-selector" style="width: 177px;"></select>
+			<button id="play-invited-campaign-button">Play This Campaign</button>
+
+			<br>
+			<br>
+
+			
+
+
+
+			<br>
+			<br>
+			<button id = "log-out-button">Log Out</button>
+
+		</div>
+
+		<div id="create-modal" class="modal hidden">
+			<div class="modal-content">
+				<h3>Create New Campaign</h3>
+
+				<input
+					type="text"
+					id="modal-campaign-name"
+					placeholder="Campaign name"
+				/>
+
+				<div class="modal-actions">
+					<button id="create-confirm">Create</button>
+					<button id="create-cancel">Cancel</button>
+				</div>
+			</div>
+		</div>
+	</body>
+
+	<script src="../static/js/library_controller.js"></script>
+</html>

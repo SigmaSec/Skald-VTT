@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Campaign</title>
+		<link rel="stylesheet" href="/static/css/skald_style.css">
+		<style>
+			body {
+				background-image: none !important;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div id="workspace">
+			<div id="dragging-token" style="display: none;">
+				<img>
+			</div>
+
+			<div id="topbar">
+				<button id="return-to-library">
+					<img src="/static/assets/favicon.ico" alt="Return to Library" style="width: 20px; height: 20px;">
+				</button>
+				<input id="campaign-title" value="{{ campaign_data.title }}"> </input>
+				<input id="invite-input" placeholder="Enter Username To Invite..."> </input>
+				<button id="invite">Invite</button>
+				<div id = "last-roll"></div>
+				<select name="Dice:" id="dice-to-roll" style="width: 45px;">
+					<option value="4">d4</option>
+					<option value="6">d6</option>
+					<option value="8">d8</option>
+					<option value="10">d10</option>
+					<option value="12">d12</option>
+					<option value="20">d20</option>
+					<option value="100">d100</option>
+				</select>
+				<input id="NumRolls" type="number" min="1" max="128" style="width: 120px;"> </input> 
+				<button id="RollDice">Roll Dice</button>
+			</div>
+
+			<div id="token-box">	
+				<input id="token-upload" type="file" name="token-upload" accept=".png,.jpg,.jpeg,.webp" style="display: none;"/>
+				<label for="token-upload" id="token-upload-label">+</label>
+			</div>
+
+			<div id="board-container">
+				<div id="board"></div>
+			</div>
+
+		</div>
+	</body>
+
+	<script>
+		window.CAMPAIGN_DATA = {{ campaign_data | tojson | safe }};
+		window.TOKEN_DATA = {{ token_data | tojson | safe }};
+		window.SAVED_TOKENS = {{ saved_tokens | tojson | safe }};
+	</script>
+
+	<script src="/static/js/board_controller.js"></script>
+</html>
